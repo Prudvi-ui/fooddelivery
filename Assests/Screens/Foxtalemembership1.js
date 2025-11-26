@@ -1,0 +1,121 @@
+import React,{useState} from 'react';
+import {View,Text,Image,ImageBackground,TouchableOpacity,ScrollView} from 'react-native';
+import { IconButton, MD2Colors,Card,Divider,Portal} from 'react-native-paper';
+import LinearGradient from 'react-native-linear-gradient';
+
+export default function Foxtalemembership1({navigation}) {
+  const [expandedIndex, setExpandedIndex] = useState(null);
+  const curveHeight =45; // Height of the concave curve for the image
+  const cardHeight =400; // Height of the card
+  const imageHeight = 240; // Image height inside the card
+  const faqData = [
+    {
+      question: 'Offer Details',
+      answer:
+        '. Swiggy One/One Lite members can enjoy a flat Rs.200 discount on all Foxtale products\n' +
+        '. The offer is applicable on all products from Foxtale\n' +
+        '. The offer is applicable on minimum order value of Rs.499',
+    },
+    {
+        question: 'How to Claim this Offer',
+        answer:
+           '. Swiggy One/ One Lite members can get their coupon from this Foxtale offer page by clicking on Reveal my Code\n' +
+           '. Click on Redeem Now to visit Foxtale website\n' +
+           '. Ensure your cart value is or above Rs.499\n' +
+           '. Paste the copied coupon code and click on Apply on the checkout page\n' +
+           '. Add your phone number, delivery details and make payment to avail the offer',
+    },
+    {
+        question:'FAQs',
+        answer:
+           ' . What is Foxtale?\n' +
+           ' Foxtale is a community-first skincare brand, with a mission to provide high quality effective skincare solutions accessible to everyone. Their bestsellers include Vitamin C Serum, Hydrating Cleanser, Matte and Dewy Sunscreen, Super Glow Moisturizer and many more.\n' +
+           ' . What is the eligibility criteria for this offer?\n' +
+           ' The offer is valid only for existing Swiggy One/One Lite members. The coupon is applicable for all products on Foxtale site.\n' +
+           ' . Can I reuse my coupon code after canceling an order where the coupon code was applied?\n' +
+           ' The coupon cannot be reused in case of any cancellation on an order for which it was applied.\n' +
+           ' . I have another coupon from Foxtale, can I club the discount of both the coupons?\n' +
+           ' No, multiple coupons cannot be combined in a single transaction. You can only use one coupon for each order.\n' +
+           ' . Whom should I contact in case of queries or if I am not able to avail the offer?\n' +
+           ' In case of any issue please contact +91 86578 67184 /info@foxtale.in\n' ,
+    },
+  ];
+  
+return (
+ <View style={{flex:1,backgroundColor:'white'}}>
+   <ScrollView contentContainerStyle={{paddingBottom:200}}>
+      <ImageBackground
+        source={{
+          uri: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRPfhwSjocprfYgs9lT-bQRbEU8N6FdZPN7w-Z2wBWSbllgThEyH1rzti0IqtIij85YP6c&usqp=CAU',
+        }}
+        style={{height: 350,justifyContent: 'flex-start',alignItems: 'flex-start',padding: 20}}>
+        <TouchableOpacity onPress={()=>navigation.goBack()}>
+          <IconButton icon="arrow-left" size={26} iconColor="white" style={{ marginTop: 35 }} />
+          <Text style={{fontSize: 21,fontWeight: '500',marginLeft: 80,color: 'white',bottom: 40}}>Membership Privileges</Text>
+        </TouchableOpacity>
+      </ImageBackground>
+      <View style={{width: '85%',height: cardHeight,backgroundColor: 'white',borderRadius: 20,overflow: 'hidden',elevation: 5,marginBottom:120,alignSelf: 'center',paddingBottom: 20,padding:17,bottom:240,}}>
+        {/* Image with inverted concave bottom */}
+        <View
+          style={{width: '100%',height: imageHeight,backgroundColor: 'white',overflow: 'hidden',position: 'relative'}}>
+          <Image source={{uri:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRVm3-qF5adzZM2Lao4sDBPB37WKidDET5YGjKl3GYBdLM7Pk1ddrQBcq7MeqYzG6kn1os&usqp=CAU'}}style={{width: '100%',height: '100%',position: 'absolute',top: 0,left: 0,right: 0,bottom: 0,borderRadius:10}}/>
+          {/* Adding the inverted concave effect at the bottom */}
+          <View style={{position: 'absolute',bottom:-15,left:-12,right:-12,height:50,backgroundColor: 'white',borderTopLeftRadius:curveHeight,borderTopRightRadius: curveHeight,zIndex: 2}}/>
+        </View>
+        <View style={{ padding:20,bottom:40}}>
+          <Text style={{ fontSize: 18, fontWeight: 'bold', color: '#222',textAlign:'center'}}>Foxtale</Text>
+          <Text style={{ fontSize: 17, color: '#222', marginTop: 5 ,fontWeight:'bold',textAlign:'center'}}>Enjoy flat 200 off</Text>
+          <Text style={{ fontSize: 16, color: '#555', marginTop: 5,textAlign:'center'}}>on skincare products on minimum order value of 499</Text>
+          <TouchableOpacity style={{backgroundColor:MD2Colors.grey100,borderRadius:20,width:150,alignSelf:'center',top:20,padding:10}}>
+            <Text>valid till 30th Apr'25</Text>
+          </TouchableOpacity>
+        </View>
+      </View>
+      <View style={{backgroundColor: 'white' }}>
+      <Card style={{ backgroundColor: MD2Colors.white, marginHorizontal: 15,marginTop:-300}}>
+          <View style={{ padding: 20 }}>
+            {faqData.map((item, index) => (
+              <View key={index} style={{ marginBottom: 10 }}>
+                <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
+                  <Text style={{ fontWeight: '500', fontSize: 15, flex: 1, paddingRight: 10 }}>{item.question}</Text>
+                  <IconButton
+                    icon={expandedIndex === index ? 'chevron-up' : 'chevron-down'}
+                    iconColor={MD2Colors.grey500}
+                    onPress={() => setExpandedIndex(expandedIndex === index ? null : index)}
+                  />
+                </View>
+                {expandedIndex === index && (
+                  <Text style={{ marginTop: 5, color: 'grey' }}>{item.answer}</Text>
+                )}
+                <Divider style={{ marginVertical: 10 }} />
+              </View>
+            ))}
+          </View>
+        </Card>
+      </View>
+      <LinearGradient colors={['#fff2cc', '#CD9FCC']} start={{ x: 0.4, y: 0.4}} end={{ x: 1, y: 1}}style={{flexDirection: 'row',borderRadius: 12,padding: 16,margin: 10,alignItems: 'center',justifyContent: 'space-between'}}>
+      <View style={{ flex: 1, marginRight: 10 }}>
+        <Text style={{fontWeight: 'bold',color: '#1c1c1c',fontSize: 15}}>Explore multiple offers across brands & save beyond Swiggy!</Text>
+        <TouchableOpacity onPress={()=>navigation.navigate('Ourprivilegesviewall')}>
+          <Text style={{color: '#ff4d00',marginTop: 6,fontWeight: '600'}}>View all offers {'>'}</Text>
+        </TouchableOpacity>
+      </View>
+      <Image source={{uri:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQLCfdWyeeHdOb95ISemTo5rIUKfsE3HG6e-g&s'}}style={{ width: 60, height: 60,borderRadius:15}}resizeMode="contain"/>
+    </LinearGradient>
+    </ScrollView>
+    <View style={{position: 'absolute',bottom: 0,width: '100%',backgroundColor:MD2Colors.white,alignItems: 'center',paddingVertical: 15}}>
+        <View style={{ flexDirection: 'row', alignItems: 'center', gap: 5 }}>
+            <Text style={{ fontSize: 20 }}>🎁</Text>
+            <Text style={{ fontSize: 16, fontWeight: 'bold', color:MD2Colors.orange700}}>LIMITED TIME DISCOUNT</Text>
+            <Text style={{ fontSize: 20 }}>🎁</Text>
+        </View>
+        <TouchableOpacity style={{width:'100%',paddingLeft:27}} onPress={() => navigation.navigate('Paymentbuyone')}>
+            <LinearGradient colors={[MD2Colors.orange500,MD2Colors.pink500]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={{padding: 10,marginTop: 10,borderRadius: 20,width: '95%',alignItems: 'center'}}>
+                <Text style={{ fontSize: 20, fontWeight: 'bold', color: 'white' }}>Buy One at ₹25</Text>
+                <Text style={{ fontSize: 14, color: 'white', marginTop: 5 }}>for 3 months (GST will apply)</Text>
+            </LinearGradient>
+        </TouchableOpacity>
+    </View>
+ </View>   
+  );
+};
